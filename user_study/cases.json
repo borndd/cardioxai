@@ -1,0 +1,7 @@
+[
+  {"case": 1, "Age": 58, "Sex": "M", "ChestPainType": "ASY", "RestingBP": 140, "Cholesterol": 270, "FastingBS": 0, "RestingECG": "Normal", "MaxHR": 115, "ExerciseAngina": "Y", "Oldpeak": 2.0, "ST_Slope": "Flat"},
+  {"case": 2, "Age": 41, "Sex": "F", "ChestPainType": "ATA", "RestingBP": 120, "Cholesterol": 210, "FastingBS": 0, "RestingECG": "Normal", "MaxHR": 165, "ExerciseAngina": "N", "Oldpeak": 0.0, "ST_Slope": "Up"},
+  {"case": 3, "Age": 63, "Sex": "M", "ChestPainType": "NAP", "RestingBP": 150, "Cholesterol": "unknown", "FastingBS": 1, "RestingECG": "ST", "MaxHR": 130, "ExerciseAngina": "N", "Oldpeak": 1.0, "ST_Slope": "Flat"},
+  {"case": 4, "Age": 52, "Sex": "F", "ChestPainType": "ASY", "RestingBP": 130, "Cholesterol": 300, "FastingBS": 0, "RestingECG": "LVH", "MaxHR": 150, "ExerciseAngina": "N", "Oldpeak": 0.5, "ST_Slope": "Up"},
+  {"case": 5, "Age": 67, "Sex": "M", "ChestPainType": "TA", "RestingBP": 160, "Cholesterol": 240, "FastingBS": 1, "RestingECG": "LVH", "MaxHR": 105, "ExerciseAngina": "Y", "Oldpeak": 3.0, "ST_Slope": "Down"}
+]

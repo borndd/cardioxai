@@ -1,0 +1,299 @@
+\documentclass[conference]{IEEEtran}
+% CardioXAI -- IEEE conference paper (IMRaD).
+% Numbers and tables in Results come from paper/generated/, written by
+%   python manage.py bench
+% so the paper always matches the raw telemetry in results/raw/.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage{tikz}
+\usepackage{adjustbox}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+% ---------------------------------------------------------------- generated results
+\InputIfFileExists{generated/numbers.tex}{}{}
+\newcommand{\missing}{\textbf{\textcolor{red}{[run bench]}}}
+\providecommand{\Patients}{\missing}\providecommand{\Positives}{\missing}\providecommand{\CholMissing}{\missing}
+\providecommand{\ModelVersion}{\missing}\providecommand{\Threshold}{\missing}\providecommand{\CvAuc}{\missing}
+\providecommand{\FinalAuc}{\missing}\providecommand{\FinalSensitivity}{\missing}\providecommand{\FinalSpecificity}{\missing}
+\providecommand{\FinalAccuracy}{\missing}\providecommand{\FinalFone}{\missing}\providecommand{\FinalBrier}{\missing}
+\providecommand{\FinalTp}{\missing}\providecommand{\FinalFn}{\missing}\providecommand{\FinalFp}{\missing}\providecommand{\FinalTn}{\missing}
+\providecommand{\EoneRuns}{\missing}\providecommand{\EoneXgbAuc}{\missing}\providecommand{\EoneXgbAucSd}{\missing}
+\providecommand{\EoneLogregAuc}{\missing}\providecommand{\EoneLogregAucSd}{\missing}\providecommand{\EoneRfAuc}{\missing}
+\providecommand{\EoneRfAucSd}{\missing}\providecommand{\EoneXgbSens}{\missing}\providecommand{\EoneXgbSpec}{\missing}
+\providecommand{\EoneLogregSens}{\missing}\providecommand{\EoneLogregSpec}{\missing}\providecommand{\EoneRfSens}{\missing}
+\providecommand{\EoneRfSpec}{\missing}\providecommand{\EonePvalLr}{\missing}\providecommand{\EonePvalRf}{\missing}
+\providecommand{\EtwoTreeMs}{\missing}\providecommand{\EtwoTreePninetyfive}{\missing}\providecommand{\EtwoMcMs}{\missing}
+\providecommand{\EtwoSpeedup}{\missing}\providecommand{\EtwoAddErr}{\missing}\providecommand{\EtwoWithinTarget}{\missing}
+\providecommand{\EtwoSpearman}{\missing}\providecommand{\EtwoTopThree}{\missing}\providecommand{\EtwoTopFive}{\missing}
+\providecommand{\EtwoCholMissing}{\missing}\providecommand{\EtwoCholMeasured}{\missing}
+\providecommand{\EthreeEndToEnd}{\missing}\providecommand{\EthreeEndToEndPninetyfive}{\missing}\providecommand{\EthreeExplainShare}{\missing}
+\providecommand{\EthreeRss}{\missing}\providecommand{\EthreeThroughput}{\missing}\providecommand{\EthreeRuns}{\missing}
+\providecommand{\EthreeRequests}{\missing}
+\providecommand{\EfourPeakThroughput}{\missing}\providecommand{\EfourPeakWorkers}{\missing}\providecommand{\EfourBreaking}{\missing}
+\providecommand{\EfourMaxWorkers}{\missing}\providecommand{\EfourRecoveryPninetyfive}{\missing}\providecommand{\EfourBaselinePninetyfive}{\missing}
+\providecommand{\EfourSeconds}{\missing}\providecommand{\EfourRepeats}{\missing}
+\providecommand{\EfiveNativeAuc}{\missing}\providecommand{\EfiveImputeAuc}{\missing}\providecommand{\EfiveNativeChol}{\missing}
+\providecommand{\EfiveImputeChol}{\missing}\providecommand{\EfiveHandled}{\missing}\providecommand{\EfiveFaultTypes}{\missing}
+\providecommand{\EfiveServerErrors}{\missing}
+\newcommand{\gentable}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{%
+  \begin{table}[!t]\centering\fbox{\parbox{0.9\linewidth}{\centering Table #1: \missing}}\end{table}}}
+\newcommand{\genfig}[3]{\begin{figure}[!t]\centering
+  \IfFileExists{generated/#1.pdf}{\includegraphics[width=\linewidth]{generated/#1.pdf}}{\fbox{\parbox{0.9\linewidth}{\centering Figure #1: \missing}}}
+  \caption{#2}\label{#3}\end{figure}}
+\providecommand{\BenchMode}{full}
+\newcommand{\quickmode}{quick}
+% Remove every \todo before submission (search for "TODO").
+\newcommand{\todo}[1]{\textcolor{blue}{[TODO: #1]}}
+
+\begin{document}
+
+\title{CardioXAI: An Explainable Machine-Learning Web Platform for Patient-Level Cardiovascular Risk Assessment Using XGBoost and TreeSHAP}
+
+\author{\IEEEauthorblockN{Diyorbek Ismoilov (ID 250487), Team www}
+\IEEEauthorblockA{BS in Computer Science, Engineering School\\
+Central Asian University, Tashkent, Uzbekistan\\
+Scientific Research and Communication (4-SRC-10-804)}}
+
+\maketitle
+\ifx\BenchMode\quickmode\noindent\fbox{\parbox{\linewidth}{\centering\textbf{\textcolor{red}{Numbers from a QUICK smoke test -- not valid. Run \texttt{python manage.py bench}.}}}}\fi
+
+\begin{abstract}
+Machine-learning (ML) models can detect heart disease from routine clinical data, but most are delivered as black boxes that give a probability without a reason, and they rarely leave the research notebook. We present CardioXAI, a deployed web platform that predicts the probability of heart disease from eleven routine clinical values with an XGBoost classifier and explains every prediction at patient level with exact TreeSHAP values aggregated to clinical variables. The system consists of a Flask REST service, a Streamlit interface and an anonymised SQLite log, and is evaluated with an automated harness on the public Heart Failure Prediction dataset (\Patients{} patients). Over \EoneRuns{} repeated stratified splits, XGBoost reached a ROC-AUC of \EoneXgbAuc{}~$\pm$~\EoneXgbAucSd{}, compared with \EoneLogregAuc{} for logistic regression and \EoneRfAuc{} for random forest; on the held-out test set the deployed model reached a sensitivity of \FinalSensitivity{} at a recall-oriented threshold. Exact explanations took \EtwoTreeMs{}~ms per patient on average, \EtwoSpeedup{} times faster than a model-agnostic permutation-Shapley baseline, with an additivity error below \EtwoAddErr{}. The deployed service answered with a mean end-to-end latency of \EthreeEndToEnd{}~ms, sustained a peak of \EfourPeakThroughput{} requests/s under a load ramp, and handled \EfiveHandled{}\% of injected faults gracefully. An ablation shows that the explanations exposed a data-collection shortcut in missing cholesterol values. %
+% CHECK: keep the sentence above only if E2/E5a confirm it (Cholesterol has a large SHAP value for missing values that disappears after imputation).
+CardioXAI shows that accurate, real-time, patient-level explanations can be delivered in a lightweight tool; clinical validation remains future work.
+\end{abstract}
+
+\begin{IEEEkeywords}
+explainable AI, SHAP, XGBoost, cardiovascular risk, clinical decision support, web application, benchmarking
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+Cardiovascular diseases (CVDs) caused an estimated 19.8 million deaths in 2022, about one third of all deaths worldwide~\cite{who2025cvd}; in Uzbekistan, circulatory diseases accounted for 57.2\% of deaths registered in January--September 2024~\cite{kunuz2024}. Identifying patients with heart disease early lets primary-care doctors order further tests and refer them in time. Point-based scores such as Framingham~\cite{dagostino2008} and SCORE2~\cite{score2_2021} are transparent but combine few variables with fixed weights, and ML models trained on routine data can discriminate better: on 378,256 UK patients, ML raised the AUC from 0.728 to 0.764 over the ACC/AHA score~\cite{weng2017}.
+
+\textit{Research problem.} Three gaps prevent such models from being used. (RP1) Most studies report accuracy for a black-box model and stop there~\cite{mohan2019}; a doctor who sees only ``82\% risk'' cannot check whether the reason is plausible, and missing transparency is a central barrier to clinical AI~\cite{amann2020,tjoa2021}. (RP2) Where explanations exist they are usually global summary plots in a paper~\cite{ahmadian2025}, not explanations of one patient at the moment of decision, and one-hot encoded categories are shown as separate, confusing columns. (RP3) Models rarely become usable, tested tools, and data-quality problems stay hidden; in the dataset used here, 172 of 918 records store a missing cholesterol value as 0.
+
+\textit{Related work and choice of technology.} For tabular data, tree ensembles still outperform deep learning~\cite{grinsztajn2022}, and XGBoost adds regularisation and native handling of missing values~\cite{chen2016xgboost}. LIME fits a local surrogate model and can be unstable~\cite{ribeiro2016lime}, whereas SHAP assigns each feature its Shapley value, with contributions that add up exactly to the model output~\cite{lundberg2017shap}; TreeSHAP computes these values exactly in polynomial time for tree ensembles~\cite{lundberg2020trees}. Real-time SHAP explanations already helped anaesthesiologists anticipate hypoxaemia~\cite{lundberg2018prescience}. Following Rudin's argument for interpretable models~\cite{rudin2019}, we keep logistic regression as a transparent baseline, and we use a model-agnostic Monte Carlo Shapley estimator~\cite{strumbelj2014} as the baseline explanation method. scikit-learn~\cite{pedregosa2011}, Optuna~\cite{akiba2019optuna}, Flask~\cite{flask} and Streamlit~\cite{streamlit} keep the system small enough for a single developer. The gap is therefore not a new classifier but the delivery of fast, faithful, patient-level explanations, aggregated to clinical variables, inside a working and measured tool.
+
+\textit{Research questions.}
+\textbf{RQ1:} Which model (logistic regression, random forest or XGBoost) gives the best discrimination for heart disease from routine clinical data, and what can a tuned XGBoost reach?
+\textbf{RQ2:} How can SHAP be integrated into the prediction pipeline to produce fast, faithful patient-level explanations consistent with established clinical risk factors?
+\textbf{RQ3:} How usable and understandable is the explainable platform for clinical users?
+The corresponding objectives are a ROC-AUC $\geq 0.92$ with sensitivity $\geq 0.90$ (RQ1); explanations in under 1~s that are additive for 100\% of test patients, with at least four of the five most important variables being recognised risk factors (RQ2); and a SUS score $\geq 68$ and SCS $\geq 3.5$ (RQ3).
+
+\textit{Contributions.} (1) An open, deployed reference implementation that returns a prediction, a clinically aggregated exact explanation and a suggested action through a REST API and a web interface. (2) A reproducible evaluation harness with repeated runs, a load ramp to the breaking point, fault injection and ablations, whose raw telemetry is published with the code. (3) Evidence that patient-level explanations reveal data shortcuts that accuracy metrics hide.
+
+Section~\ref{sec:method} describes the system and the experiments, Section~\ref{sec:results} reports the measurements, Section~\ref{sec:discussion} interprets them and Section~\ref{sec:conclusion} concludes.
+
+% =====================================================================
+\section{Methodology}\label{sec:method}
+
+\subsection{System Architecture and Deployment}
+CardioXAI follows a layered architecture (Fig.~\ref{fig:arch}). The \emph{presentation layer} has two clients: a Streamlit page for doctors and any HTTP client of the REST API. The \emph{application layer} (Flask) validates input, calls the assessment service and maps errors to HTTP status codes. The \emph{model and explanation layer} holds a scikit-learn pipeline (preprocessing + XGBoost) and the TreeSHAP explainer. The \emph{data layer} stores the versioned model artifact with its model card and an anonymised SQLite log in third normal form: \texttt{model\_version} (1)--(N) \texttt{assessment} (1)--(11) \texttt{assessment\_factor}, without any patient identifier. An offline training pipeline produces the artifact. For the evaluation, the API runs as a separate operating-system process on the test machine and is accessed over the loopback interface; the web page and the benchmark harness are its clients.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum width=#1, minimum height=9mm, inner sep=2pt, fill=white},
+  box/.default=28mm,
+  tag/.style={font=\scriptsize\itshape, anchor=north west, inner sep=1pt},
+  arr/.style={-{Latex[length=1.8mm]}, thick}]
+\foreach \y/\h/\t in {0/1.5/Presentation, -1.9/2.6/Application (Flask), -4.9/1.5/Model and explanation, -6.8/1.5/Data}
+  {\fill[gray!8, rounded corners=3pt] (0,\y) rectangle (12,\y-\h); \node[tag] at (0.05,\y-0.03) {\t};}
+% presentation
+\node[box=40mm] (ui) at (3,-0.85) {Streamlit web page\\(doctor)};
+\node[box=40mm] (bench) at (9,-0.85) {Benchmark harness\\/ any HTTP client};
+% application
+\node[box=104mm] (api) at (6,-2.75) {REST API \texttt{/api/v1/assess}: JSON parsing, error handlers, telemetry counters};
+\node[box=30mm] (val) at (2.1,-3.9) {Input validator};
+\node[box=30mm] (svc) at (6,-3.9) {Assessment service};
+\node[box=30mm] (risk) at (9.9,-3.9) {Risk stratifier\\and action};
+% model & XAI
+\node[box=44mm] (model) at (3,-5.75) {Pipeline: one-hot encoding\\+ XGBoost classifier};
+\node[box=44mm] (shap) at (9,-5.75) {TreeSHAP + aggregation\\(20 $\to$ 11 variables)};
+% data
+\node[box=30mm] (train) at (2.1,-7.65) {Offline training\\(Optuna, threshold $\tau^{*}$)};
+\node[box=30mm] (art) at (6,-7.65) {Model artifact\\+ model card};
+\node[box=30mm] (db) at (9.9,-7.65) {SQLite log\\(3NF, anonymised)};
+\draw[arr] (ui) -- node[right, font=\scriptsize]{JSON over HTTP} (ui|-api.north);
+\draw[arr] (bench) -- (bench|-api.north);
+\draw[arr] (api.south-|svc) -- (svc);
+\draw[arr] (svc) -- (val);
+\draw[arr] (svc) -- (risk);
+\draw[arr] (svc.south) -- ++(0,-0.35) -| (model.north);
+\draw[arr] (svc.south) -- ++(0,-0.35) -| (shap.north);
+\draw[arr] (art.north) |- node[pos=0.25, right, font=\scriptsize]{load} (model.east);
+\draw[arr] (train) -- (art);
+\draw[arr] (shap.south) -- node[right, font=\scriptsize]{save} (shap.south|-db.north);
+\end{tikzpicture}}
+\caption{CardioXAI architecture. All components run on one host; clients reach the API over HTTP (loopback in the experiments). The service writes each assessment and its eleven factor contributions to the log.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Data and Problem Formulation}
+We use the Heart Failure Prediction dataset~\cite{fedesoriano2021}, which merges five centres (including Cleveland~\cite{detrano1989}) into $N=\Patients{}$ patients with eleven features (age, sex, chest-pain type, resting blood pressure, cholesterol, fasting blood sugar, resting ECG, maximum heart rate, exercise angina, ST depression ``Oldpeak'' and ST slope); \Positives{} have heart disease. The data are public and de-identified. Physically impossible zeros in cholesterol (\CholMissing{} records) and resting blood pressure (one record) are set to missing. The five categorical variables are one-hot encoded, giving $d=20$ inputs $\mathbf{x}\in\mathbb{R}^{20}$. Given labels $y\in\{0,1\}$, we learn $f(\mathbf{x}) = \hat{P}(y=1\mid\mathbf{x})$. XGBoost minimises the regularised logistic loss
+\begin{equation}
+\mathcal{L} = \sum_{i=1}^{n} \ell\big(y_i, \sigma(F(\mathbf{x}_i))\big) + \sum_{k=1}^{K}\Big(\gamma T_k + \tfrac{\lambda}{2}\lVert \mathbf{w}_k\rVert^2 + \alpha \lVert \mathbf{w}_k\rVert_1\Big),
+\end{equation}
+where $F(\mathbf{x})=\sum_{k=1}^{K} t_k(\mathbf{x})$ is the sum of $K$ regression trees (the log-odds, or \emph{margin}), $T_k$ and $\mathbf{w}_k$ are the number of leaves and leaf weights of tree $k$, and $\sigma$ is the logistic function. A stratified 80/20 split gives 734 training and 184 test patients; all model selection uses only the training set. Hyper-parameters are tuned with Optuna (TPE sampler) by maximising mean 5-fold ROC-AUC. Because missing a sick patient is costlier than a false alarm, the decision threshold is chosen on out-of-fold training predictions $\hat{p}^{\mathrm{oof}}$ as
+\begin{equation}
+\tau^{*} = \max\Big\{\tau : \frac{|\{i: y_i=1,\ \hat{p}^{\mathrm{oof}}_i \geq \tau\}|}{|\{i: y_i=1\}|} \geq 0.90\Big\},
+\end{equation}
+which gave $\tau^{*}=\Threshold{}$ for the deployed model. For display, the probability is mapped to low ($<0.30$), moderate ($0.30$--$0.70$) or high ($>0.70$) risk with a suggested action.
+
+\subsection{Explanation Method}
+For a patient $\mathbf{x}$ and feature set $\mathcal{F}$, the Shapley value of feature $j$ is
+\begin{equation}
+\phi_j = \sum_{S\subseteq \mathcal{F}\setminus\{j\}} \frac{|S|!\,(|\mathcal{F}|-|S|-1)!}{|\mathcal{F}|!}\big[v(S\cup\{j\}) - v(S)\big],
+\end{equation}
+and SHAP values satisfy local accuracy, $F(\mathbf{x}) = \phi_0 + \sum_j \phi_j$~\cite{lundberg2017shap}. We compute $\phi$ in log-odds space with the TreeSHAP algorithm built into XGBoost, which needs $O(K L D^2)$ time per patient for $K$ trees with $L$ leaves and depth $D$~\cite{lundberg2020trees}. Because SHAP values are additive, the contribution of a clinical variable $c$ is the sum over its encoded columns $G_c$:
+\begin{equation}
+\Phi_c = \sum_{j\in G_c} \phi_j, \qquad F(\mathbf{x}) = \phi_0 + \sum_{c=1}^{11}\Phi_c .
+\end{equation}
+We verify local accuracy for every test patient through the additivity error $\varepsilon = |\phi_0 + \sum_j\phi_j - F(\mathbf{x})|$. The \emph{baseline explainer} is the model-agnostic permutation (Monte Carlo) Shapley estimator~\cite{strumbelj2014}: for $M$ random feature orders and background patients it switches features from the background to $\mathbf{x}$ one by one and averages the change in $F$; it costs $M(|\mathcal{F}|+1)$ model evaluations per patient. Algorithm~\ref{alg:assess} shows the runtime path and Fig.~\ref{fig:flow} its error branches.
+
+\begin{algorithm}[!t]
+\caption{Patient assessment (\texttt{AssessmentService.assess})}\label{alg:assess}
+\small
+\begin{algorithmic}[1]
+\Require raw record $r$ (11 fields), trained pipeline $P$, threshold $\tau^{*}$, repository $R$
+\Ensure probability $p$, risk level, explanation $\{\Phi_c\}$, timings
+\State $\mathbf{x}_{\text{raw}} \gets \Call{Validate}{r}$ \Comment{range/category checks; else \textsc{ValidationError}}
+\State $\mathbf{x} \gets P.\text{preprocess}(\mathbf{x}_{\text{raw}})$ \Comment{one-hot, 0 $\to$ missing; $O(d)$}
+\State $F \gets \sum_k t_k(\mathbf{x})$; \ $p \gets \sigma(F)$ \Comment{$O(KD)$}
+\State $(\phi_0,\phi_{1..d}) \gets \Call{TreeSHAP}{P, \mathbf{x}}$ \Comment{$O(KLD^2)$}
+\For{$c \gets 1$ \textbf{to} 11} \State $\Phi_c \gets \sum_{j\in G_c}\phi_j$ \EndFor
+\State sort factors by $|\Phi_c|$; \ level $\gets$ \Call{Stratify}{$p$}
+\State \textbf{try} $R.\text{save}(\mathbf{x}_{\text{raw}}, p, \text{level}, \Phi)$ \textbf{except} \textsc{StorageError}: flag ``not stored''
+\State \Return $p$, level, $p\geq\tau^{*}$, $\Phi$, stage timings
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3.2mm,
+  st/.style={draw, rounded corners=2pt, align=center, minimum width=26mm, minimum height=5mm, inner sep=2pt},
+  dec/.style={draw, diamond, aspect=2.4, align=center, inner sep=0.5pt},
+  err/.style={draw, rounded corners=2pt, align=center, fill=red!8, inner sep=2pt},
+  arr/.style={-{Latex[length=1.5mm]}}]
+\node[st] (a) {POST \texttt{/api/v1/assess}};
+\node[dec, below=of a] (b) {JSON body?};
+\node[err, right=9mm of b] (b2) {415 / 400 / 413};
+\node[dec, below=of b] (c) {Valid fields?};
+\node[err, right=9mm of c] (c2) {400 + message per field};
+\node[st, below=of c] (d) {Preprocess $\rightarrow$ XGBoost $p$};
+\node[st, below=of d] (e) {TreeSHAP $\rightarrow$ aggregate $\Phi_c$};
+\node[st, below=of e] (f) {Stratify risk, suggest action};
+\node[dec, below=of f] (g) {Log stored?};
+\node[err, right=9mm of g] (g2) {warning ``not stored''};
+\node[st, below=of g] (h) {200 + result + timings};
+\draw[arr] (a)--(b); \draw[arr] (b)--node[right]{yes}(c); \draw[arr] (b)--node[above]{no}(b2);
+\draw[arr] (c)--node[right]{yes}(d); \draw[arr] (c)--node[above]{no}(c2);
+\draw[arr] (d)--(e); \draw[arr] (e)--(f); \draw[arr] (f)--(g);
+\draw[arr] (g)--node[right]{yes}(h); \draw[arr] (g)--node[above]{no}(g2); \draw[arr] (g2) |- (h);
+\end{tikzpicture}
+\caption{Runtime flow of one request with its error branches; any unexpected exception returns 500 with an error id and the server keeps running.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Metrics}
+With TP, FP, TN, FN counted on the test set at threshold $\tau$: sensitivity (recall) $=\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$, specificity $=\mathrm{TN}/(\mathrm{TN}+\mathrm{FP})$, $F_1 = 2\,\mathrm{PR}\cdot\mathrm{Rec}/(\mathrm{PR}+\mathrm{Rec})$, ROC-AUC $=P(\hat{p}_{+} > \hat{p}_{-})$, and the Brier score $\frac{1}{n}\sum_i(\hat{p}_i-y_i)^2$. System metrics are the latency $\Delta t$ of each stage and end to end (client clock, \texttt{perf\_counter}), reported as mean, p50, p95 and p99; throughput $=$ successful responses per second; memory = resident set size (RSS) of the server process; error rate $=$ non-200 responses / requests. The breaking point of the load ramp is the first level with error rate $>1\%$ or p95 latency $>1000$~ms.
+
+\subsection{Experimental Setup}
+All experiments run with one command (\texttt{python manage.py bench}), use fixed seeds, and write every measurement to \texttt{results/raw/}. Table~\ref{tab:env} lists the test environment and Table~\ref{tab:rqmap} maps each research question to its metric, experiment and baseline.
+\textbf{E1} trains all three models on \EoneRuns{} repeated stratified 80/20 splits (different seeds); in every run each model gets its own recall-oriented threshold chosen on training out-of-fold predictions, so the comparison is fair. We report mean~$\pm$~SD and a two-sided Wilcoxon signed-rank test on paired AUCs.
+\textbf{E2} explains each of the 184 test patients 30 times with TreeSHAP and 3 times with the permutation baseline ($M=100$, 50 background patients) and measures latency, additivity and agreement (Spearman correlation of $|\Phi|$, top-3 overlap).
+\textbf{E3} sends \EthreeRuns{}$\times$\EthreeRequests{} sequential requests to the deployed API, with and without explanation (ablation of the XAI stage).
+\textbf{E4} ramps closed-loop concurrent clients from 1 to \EfourMaxWorkers{} (\EfourSeconds{}~s per level, \EfourRepeats{} repetitions) and then returns to 1 client to measure recovery.
+\textbf{E5} contains the diagnostics: (a) an ablation that removes cholesterol missingness by median imputation, (b) fault injection of \EfiveFaultTypes{} fault types, including stopping the server, and (c) sensitivity sweeps of the decision threshold and of $M$ in the baseline explainer.
+\textbf{RQ3} uses a task-based session with medical students: five prepared cases, two interpretation questions per case, then SUS~\cite{brooke1996sus} and SCS~\cite{holzinger2020scs}.
+
+\gentable{tab_env}
+
+\begin{table*}[!t]
+\centering
+\caption{Traceability: research question $\rightarrow$ metric $\rightarrow$ experiment $\rightarrow$ baseline.}
+\label{tab:rqmap}
+\footnotesize
+\begin{tabular}{lp{0.36\textwidth}lp{0.34\textwidth}}
+\toprule
+RQ & Metric & Experiment & Baseline \\
+\midrule
+RQ1 & ROC-AUC, sensitivity, specificity, F1, Brier score & E1, E5c & logistic regression, random forest \\
+RQ2 & explanation latency, additivity error, agreement, top-5 variables & E2, E3, E5a & permutation Shapley; pipeline without the XAI stage \\
+System & end-to-end latency, throughput, memory (RSS), error rate & E3, E4, E5b & one-client level; normal-load run \\
+RQ3 & SUS, SCS, task accuracy & user study & SUS 68 = average usability~\cite{bangor2008} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% =====================================================================
+\section{Results}\label{sec:results}
+
+\subsection{RQ1: Discrimination}
+Table~\ref{tab:e1} and Fig.~\ref{fig:e1} summarise E1. Mean ROC-AUC was \EoneXgbAuc{}~$\pm$~\EoneXgbAucSd{} for XGBoost, \EoneLogregAuc{}~$\pm$~\EoneLogregAucSd{} for logistic regression and \EoneRfAuc{}~$\pm$~\EoneRfAucSd{} for random forest (Wilcoxon, XGBoost vs.\ LR: $p=\EonePvalLr{}$; vs.\ RF: $p=\EonePvalRf{}$). At the recall-oriented thresholds the mean sensitivity/specificity were \EoneXgbSens{}/\EoneXgbSpec{} (XGBoost), \EoneLogregSens{}/\EoneLogregSpec{} (LR) and \EoneRfSens{}/\EoneRfSpec{} (RF). The deployed model (version \texttt{\ModelVersion{}}, 5-fold out-of-fold AUC \CvAuc{}) reached on the 184 held-out patients a ROC-AUC of \FinalAuc{}, sensitivity \FinalSensitivity{}, specificity \FinalSpecificity{}, accuracy \FinalAccuracy{} and Brier score \FinalBrier{} (TP~=~\FinalTp{}, FN~=~\FinalFn{}, FP~=~\FinalFp{}, TN~=~\FinalTn{}).
+
+\gentable{tab_e1_models}
+\genfig{fig_e1_auc}{ROC-AUC of the three models over the repeated splits; dashed line: objective of 0.92.}{fig:e1}
+
+\subsection{RQ2: Explanations}
+TreeSHAP needed \EtwoTreeMs{}~ms per patient on average (p95 \EtwoTreePninetyfive{}~ms); \EtwoWithinTarget{}\% of explanations were produced in under 1~s, and the maximum additivity error was \EtwoAddErr{} (Table~\ref{tab:e2}, Fig.~\ref{fig:e2}). The permutation baseline needed \EtwoMcMs{}~ms (\EtwoSpeedup{}$\times$ slower); its agreement with TreeSHAP was $\rho=\EtwoSpearman{}$ and the top-3 overlap \EtwoTopThree{}. The five most important variables over the test set were \EtwoTopFive{} (Fig.~\ref{fig:gi}). The mean TreeSHAP contribution of Cholesterol was \EtwoCholMissing{} for patients with a missing value and \EtwoCholMeasured{} for patients with a measured value.
+
+\gentable{tab_e2_explain}
+\genfig{fig_e2_latency}{Distribution of explanation latency per patient (log scale).}{fig:e2}
+\genfig{global_importance}{Global importance (mean $|\Phi_c|$) of the eleven clinical variables on the test set.}{fig:gi}
+
+\subsection{System Performance at Normal Load}
+Table~\ref{tab:e3} breaks the end-to-end latency into stages. With explanation, the mean end-to-end latency was \EthreeEndToEnd{}~ms (p95 \EthreeEndToEndPninetyfive{}~ms), the explanation stage took \EthreeExplainShare{}\% of the service time, sequential throughput was \EthreeThroughput{} requests/s and the server RSS was \EthreeRss{}~MB at the end of the run.
+
+\gentable{tab_e3_perf}
+
+\subsection{Stress Test}
+Under the load ramp (Table~\ref{tab:e4}, Fig.~\ref{fig:e4}), throughput peaked at \EfourPeakThroughput{} requests/s with \EfourPeakWorkers{} concurrent clients. The breaking point (error rate $>1\%$ or p95 $>1$~s) was reached at: \EfourBreaking{} clients. After the peak, p95 latency at one client was \EfourRecoveryPninetyfive{}~ms, compared with \EfourBaselinePninetyfive{}~ms before the ramp.
+
+\gentable{tab_e4_stress}
+\genfig{fig_e4_stress}{Load ramp: throughput (left axis) and p95 latency (right axis, log scale); dotted line: 1~s objective.}{fig:e4}
+
+\subsection{Diagnostics}
+\textit{Ablation.} Removing cholesterol missingness by median imputation changed the mean ROC-AUC from \EfiveNativeAuc{} to \EfiveImputeAuc{}, and the mean SHAP contribution of Cholesterol for patients with a missing value from \EfiveNativeChol{} to \EfiveImputeChol{} (Table~\ref{tab:e5a}).
+\textit{Fault injection.} \EfiveHandled{}\% of injected faults received the expected status code and an error message; the server returned \EfiveServerErrors{} responses with status 5xx (Table~\ref{tab:e5b}).
+\textit{Sensitivity.} Fig.~\ref{fig:thr} shows how sensitivity and specificity change with the decision threshold.
+
+\gentable{tab_e5_ablation}
+\gentable{tab_e5_faults}
+\genfig{fig_e5_threshold}{Sensitivity sweep of the decision threshold on the test set; dotted line: deployed threshold.}{fig:thr}
+
+\subsection{RQ3: User Evaluation}
+\IfFileExists{generated/tab_user_study.tex}{Table~\ref{tab:user} reports the user evaluation. \todo{one factual sentence with n, SUS, SCS and task accuracy}\input{generated/tab_user_study.tex}}{\todo{The user study has not been run yet. Either run it (user\_study/README.md) or state clearly in Discussion and Conclusion that RQ3 is future work.}}
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+\todo{Write this section after the real results are in. Answer each RQ with the numbers above, explain WHY, and keep failures. The paragraphs below are the structure; replace every TODO.}
+
+\textit{RQ1.} \todo{Did XGBoost reach AUC $\geq$ 0.92 and sensitivity $\geq$ 0.90? Is its advantage over LR/RF statistically significant (p-values)? If LR is as good, say so: following Rudin~\cite{rudin2019}, an interpretable model would then be preferable, and the value of CardioXAI lies in the explanation and delivery layer rather than in the classifier.}
+
+\textit{RQ2.} \todo{TreeSHAP was exact (additivity error near machine precision) and fast; compare with the baseline's cost and approximation error (Fig. E5c). Are at least 4 of the top-5 variables recognised risk factors (ST slope, chest pain type, exercise angina, Oldpeak, sex, age, max heart rate)? Explain the cholesterol result: missing cholesterol comes almost entirely from one centre with a high disease rate, so missingness acts as a proxy for the source hospital --- a shortcut that the explanation made visible and the ablation quantified.}
+
+\textit{System behaviour.} \todo{Where did the system degrade under stress and why? (Python GIL: CPU-bound inference serialises; Flask's threaded development server; SQLite single writer.) Did it recover? What would raise the breaking point (several worker processes behind a WSGI server, batching, caching)? Fault handling: all faults gave clear messages, no crash.}
+
+\textit{Trade-offs.} Exact TreeSHAP ties the explainer to tree models; a model-agnostic explainer would allow any model but at a much higher and variable cost. Choosing the threshold for sensitivity $\geq 0.90$ trades specificity (more false alarms) for fewer missed patients, which is appropriate for a screening and referral tool.
+
+\textit{Threats to validity.} \emph{Internal:} hyper-parameters were tuned on the same development data that E1 resamples, which may slightly favour XGBoost; all models received the same threshold procedure to limit this. \emph{External:} the dataset is small (918 patients), was collected in 1988 in five centres outside Central Asia, and labels the presence of disease at examination, not future events; results may not transfer to Uzbek primary care. \emph{Construct:} additivity and agreement measure the faithfulness of explanations, not their clinical correctness; usability scores from students may differ from practising doctors. Performance was measured on one machine over loopback, without network latency.
+
+\textit{Data protection, authorship and AI use.} Only public, de-identified data were used; the log stores no identifiers. External libraries and the dataset are cited and licensed. \todo{Describe exactly how generative AI was used (code, text), consistent with the separate AI and authorship declaration.}
+
+% =====================================================================
+\section{Conclusion and Future Work}\label{sec:conclusion}
+\todo{3--5 sentences: answer RQ1--RQ3 with one number each; what was achieved (a deployed, measured, explainable tool); main limitation.} Future work includes external validation on data from Uzbek clinics, a user study with practising doctors, calibration analysis, a production WSGI deployment with several worker processes, and integration with hospital information systems. CardioXAI is a research prototype for decision support only and is not a medical device.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
