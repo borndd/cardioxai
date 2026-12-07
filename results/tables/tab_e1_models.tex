@@ -1,0 +1,19 @@
+\begin{table*}[!t]
+\centering
+\caption{Model comparison over 30 repeated stratified 80/20 splits (mean $\pm$ SD). Threshold chosen per run on training out-of-fold predictions for recall $\geq 0.90$.}
+\label{tab:e1}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcccccc}
+\toprule
+Model & ROC-AUC & Sensitivity & Specificity & F1 & Brier & Fit (s) \\
+\midrule
+Logistic Regression & 0.929 $\pm$ 0.014 & 0.914 $\pm$ 0.030 & 0.809 $\pm$ 0.035 & 0.884 $\pm$ 0.017 & 0.102 $\pm$ 0.012 & 0.07 $\pm$ 0.03 \\
+Random Forest & 0.932 $\pm$ 0.017 & 0.911 $\pm$ 0.030 & 0.822 $\pm$ 0.038 & 0.887 $\pm$ 0.017 & 0.099 $\pm$ 0.011 & 1.43 $\pm$ 0.43 \\
+XGBoost & 0.937 $\pm$ 0.013 & 0.912 $\pm$ 0.037 & 0.837 $\pm$ 0.036 & 0.893 $\pm$ 0.018 & 0.095 $\pm$ 0.011 & 0.25 $\pm$ 0.07 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\\[2pt]\parbox{\linewidth}{\scriptsize Wilcoxon signed-rank test on ROC-AUC, XGBoost vs. LR: p = 5.3e-05; XGBoost vs. RF: p = 0.00177.}
+\end{table*}

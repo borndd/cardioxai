@@ -1,0 +1,18 @@
+\begin{table}[!t]
+\centering
+\caption{Explanation latency per patient (184 test patients) and additivity error (log-odds).}
+\label{tab:e2}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lccccc}
+\toprule
+Method & n & Latency (ms) & p50 & p95 & Max add. err. \\
+\midrule
+TreeSHAP (exact, ours) & 5520 & 10.11 $\pm$ 8.38 & 5.85 & 27.04 & 1.4e-06 \\
+Permutation Shapley, M=100 & 552 & 9.4 $\pm$ 1.8 & 8.8 & 13.7 & 6.7e-01 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\\[2pt]\parbox{\linewidth}{\scriptsize Agreement with TreeSHAP: Spearman $\rho$ of $|\Phi_c|$ = 0.94 $\pm$ 0.05; top-3 factor overlap = 0.93.}
+\end{table}

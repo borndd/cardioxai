@@ -1,0 +1,21 @@
+{
+  "quick": false,
+  "e1_runs": 30,
+  "e2_runs": 30,
+  "e3_runs": 30,
+  "e3_requests": 50,
+  "e4_repeats": 3,
+  "e4_levels": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "e4_seconds": 10.0,
+  "e5_runs": 30
+}

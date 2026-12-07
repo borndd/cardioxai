@@ -1,0 +1,17 @@
+\begin{table}[!t]
+\centering
+\caption{Ablation: effect of keeping or removing cholesterol missingness (30 runs, threshold 0.5). Last column: mean SHAP value of Cholesterol for patients whose value is missing.}
+\label{tab:e5a}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcccc}
+\toprule
+Cholesterol handling & ROC-AUC & Sens. & Spec. & SHAP chol. (missing) \\
+\midrule
+native NaN (default) & 0.937 $\pm$ 0.013 & 0.919 $\pm$ 0.030 & 0.831 $\pm$ 0.032 & 0.87 $\pm$ 0.13 \\
+median imputation & 0.935 $\pm$ 0.013 & 0.911 $\pm$ 0.029 & 0.822 $\pm$ 0.035 & 0.29 $\pm$ 0.08 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,23 @@
+\begin{table}[!t]
+\centering
+\caption{End-to-end performance at normal load: 30 runs $\times$ 50 sequential requests (mean $\pm$ SD). Right column: ablation without explanation.}
+\label{tab:e3}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcc}
+\toprule
+Stage & SHAP on (ms) & SHAP off (ms) \\
+\midrule
+Validation & 3.343 $\pm$ 1.716 & -- \\
+Prediction (XGBoost) & 9.66 $\pm$ 5.20 & 18.05 $\pm$ 6.17 \\
+Explanation (TreeSHAP) & 20.03 $\pm$ 10.98 & -- \\
+Service total & 33.04 $\pm$ 17.84 & 24.20 $\pm$ 8.12 \\
+End-to-end (client) & 44.03 $\pm$ 25.41 & 36.09 $\pm$ 10.18 \\
+End-to-end p95 & 106.50 & 52.34 \\
+Throughput, sequential (req/s) & 20.7 $\pm$ 6.0 & 16.7 $\pm$ 5.2 \\
+Server memory RSS (MB) & 323 $\rightarrow$ 329 & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

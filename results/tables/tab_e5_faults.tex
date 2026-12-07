@@ -1,0 +1,25 @@
+\begin{table}[!t]
+\centering
+\caption{Fault injection: 50 requests per fault type against the deployed API.}
+\label{tab:e5b}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcccc}
+\toprule
+Injected fault & Expected & Observed & Handled (\%) & Median ms \\
+\midrule
+missing required field & 400 & 400 & 100 & 7.5 \\
+value out of range & 400 & 400 & 100 & 5.8 \\
+wrong type & 400 & 400 & 100 & 5.2 \\
+unknown category & 400 & 400 & 100 & 6.1 \\
+extra unknown field & 400 & 400 & 100 & 5.8 \\
+malformed JSON & 400 & 400 & 100 & 6.6 \\
+wrong content type & 415 & 415 & 100 & 8.7 \\
+oversized body (20 KB) & 413 & 413 & 100 & 6.9 \\
+NaN / Infinity value & 400 & 400 & 100 & 5.5 \\
+server down (lost connection) & ConnectionError & ConnectionError & 100 & 2009.1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

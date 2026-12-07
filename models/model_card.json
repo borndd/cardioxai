@@ -1,0 +1,49 @@
+{
+  "version": "xgb-20261207-155102",
+  "created_at": "2026-12-07T15:51:02+00:00",
+  "algorithm": "XGBoost (binary:logistic, hist)",
+  "params": {
+    "n_estimators": 250,
+    "max_depth": 3,
+    "learning_rate": 0.015258301963159249,
+    "subsample": 0.8582726241623897,
+    "colsample_bytree": 0.8599817155803761,
+    "reg_lambda": 0.004701284181835778,
+    "reg_alpha": 0.008580597213597618
+  },
+  "threshold": 0.5052000284194946,
+  "cv_oof_auc": 0.9321646341463415,
+  "test_metrics": {
+    "auc": 0.930416068866571,
+    "sensitivity": 0.9411764705882353,
+    "specificity": 0.8658536585365854,
+    "precision": 0.897196261682243,
+    "f1": 0.9186602870813397,
+    "accuracy": 0.907608695652174,
+    "brier": 0.09159162640571594,
+    "threshold": 0.5052000284194946,
+    "tp": 96,
+    "fp": 11,
+    "tn": 71,
+    "fn": 6
+  },
+  "train_seconds": 0.0381467999832239,
+  "train_size": 734,
+  "test_size": 184,
+  "dataset": {
+    "patients": 918,
+    "positives": 508,
+    "positive_rate": 0.5533769063180828,
+    "missing_after_cleaning": {
+      "RestingBP": 1,
+      "Cholesterol": 172
+    }
+  },
+  "seed": 42,
+  "python": "3.15.0",
+  "tuning": {
+    "cv_auc": 0.9347977446622433,
+    "n_trials": 50
+  },
+  "intended_use": "Research prototype for decision support only; not a medical device."
+}

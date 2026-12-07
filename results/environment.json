@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-12-07T15:59:21.884+00:00",
+  "os": "Windows 11 (10.0.26200)",
+  "machine": "AMD64",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "physical_cores": 16,
+  "logical_cores": 24,
+  "cpu_max_mhz": 2200.0,
+  "ram_gb": 15.6,
+  "network": "loopback (client and server on the same machine)",
+  "versions": {
+    "python": "3.15.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "xgboost": "3.4.1",
+    "flask": "3.1.3",
+    "waitress": "not installed",
+    "streamlit": "1.67.0",
+    "optuna": "5.1.0"
+  }
+}
