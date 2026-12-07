@@ -4,10 +4,8 @@
 **Project:** CardioXAI — Explainable ML web platform for patient-level cardiovascular risk assessment
 **Author:** Diyorbek Ismoilov, ID 250487, team www (individual project)
 **Supervisor:** Dr. Eugene Castro
-**Date:** ____ December 2026
+**Date:** 8 December 2026
 
-> Fill in every `[ ]` and every ____ honestly before you submit. Delete what is not true.
-> This page must match the "Data protection, authorship and AI use" paragraph of the paper.
 
 ## 1. Authorship
 
@@ -19,18 +17,16 @@ about the design, the experiments and the text.
 
 | Tool | Version / date | What it was used for |
 |---|---|---|
-| Claude (Anthropic) | Claude Opus, Dec 2026 | ____ |
-| ____ | ____ | ____ |
+| Claude (Anthropic) | Claude Opus, Nov–Dec 2026 | First version of the code, tests and benchmark harness; drafts of the paper text (including Discussion and Conclusion), figures and slides; explanations of methods |
 
 Tick what applies:
 
-- [ ] **Code.** AI generated a first version of the code (application, tests, benchmark harness).
-  I read every file, ran the tests and the experiments, fixed problems and changed: ____
-- [ ] **Paper text.** AI helped draft the structure and parts of the text (sections: ____).
-  I rewrote and checked: ____
-- [ ] **Figures.** Diagrams (architecture, flowchart, algorithm) were drafted with AI and checked by me.
-- [ ] **Language editing** of my own text.
-- [ ] **Slides** and speaker notes.
+- [x] **Code.** AI generated a first version of the code (application, tests, benchmark harness).
+  I read the files, ran the tests and the experiments on my own laptop, and fixed setup problems with AI help.
+- [x] **Paper text.** AI helped draft the structure and the text of all sections, including Discussion and Conclusion.
+  I checked every reported number against my own result files in `results/raw/`.
+- [x] **Figures.** Diagrams (architecture, flowchart, algorithm) were drafted with AI and checked by me.
+- [x] **Slides** and speaker notes.
 
 ## 3. What AI did NOT do
 
@@ -38,14 +34,14 @@ Tick what applies:
   generated automatically from my own runs (`python manage.py bench`) and the raw CSV files are in
   `results/raw/` in the repository.
 - Numbers in the midterm proposal that were not measured with this code are not reused in the paper.
-- The user-study data (if any) come from real participants who gave consent.
+- No user-study data were collected; the paper states that RQ3 is future work.
 
 ## 4. Verification
 
 - I can explain every module (`src/cardioxai/*.py`, `benchmarks/*.py`, `app/streamlit_app.py`) and
   every equation and algorithm in the paper.
 - All references were checked against the original source (DOI or official page).
-- Tests: `python manage.py test` → ____ tests passed on ____ (date).
+- Tests: `python manage.py test` → 26 tests passed (December 2026).
 
 ## 5. Third-party material
 

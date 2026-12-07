@@ -27,6 +27,7 @@ from cardioxai import config, data  # noqa: E402
 from cardioxai.explain import (additivity_error, aggregate, explain_patient,  # noqa: E402
                                global_importance, permutation_shapley, tree_shap)
 from cardioxai.metrics import classification_metrics  # noqa: E402
+from cardioxai.labels import LABELS  # noqa: E402
 from cardioxai.models import MODEL_LABELS, MODEL_NAMES, load_xgb_params, make_model  # noqa: E402
 from cardioxai.training import choose_threshold, load_artifacts  # noqa: E402
 from cardioxai.validator import ValidationError, validate  # noqa: E402
@@ -192,7 +193,7 @@ def e2_explanations(df: pd.DataFrame, runs: int, mc_permutations: int = 100):
     macro("EtwoWithinTarget", f"{100 * within:.1f}")
     macro("EtwoSpearman", f"{agree.spearman_abs.mean():.2f}")
     macro("EtwoTopThree", f"{agree.top3_overlap.mean():.2f}")
-    macro("EtwoTopFive", ", ".join(gi.index[:5]).replace("_", "\\_"))
+    macro("EtwoTopFive", ", ".join(LABELS.get(c, c) for c in gi.index[:5]))
     macro("EtwoCholMissing", f"{chol_rows[chol_rows.cholesterol_missing].shap_cholesterol.mean():+.2f}")
     macro("EtwoCholMeasured", f"{chol_rows[~chol_rows.cholesterol_missing].shap_cholesterol.mean():+.2f}")
 
